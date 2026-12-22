@@ -1,13 +1,16 @@
+// SPDX-FileCopyrightText: 2026 Diego Navarro
+// SPDX-License-Identifier: Apache-2.0
 #include "calibration.h"
 #include <Arduino.h>
-#include <math.h>
 #include <limits.h>
 
 static long countsPerUnit = 0;
 static bool isInitialized = false;
 
-bool calibrationInit(long newCountsPerUnit){
-  if (newCountsPerUnit <= 0) {
+bool calibrationInit(long newCountsPerUnit)
+{
+  if (newCountsPerUnit <= 0)
+  {
     Serial.println("[calibration] invalid countsPerUnit, must be > 0");
     return false;
   }
@@ -15,25 +18,31 @@ bool calibrationInit(long newCountsPerUnit){
   isInitialized = true;
   return true;
 }
-bool calibrationComputeAndSet(const long* counts, const uint8_t* units, uint8_t numPoints){
-  if(numPoints == 0 || counts == nullptr || units == nullptr) return false; 
-  long long sumXY = 0;
-  long long sumXX = 0;
-  for (uint8_t i = 0; i < numPoints; i++){
-    sumXY += (long long)units[i]*counts[i];
-    sumXX += (long long)units[i]*units[i];
+
+bool calibrationComputeAndSet(const long *counts, const uint8_t *units, uint8_t numPoints)
+{
+  long fitted = calibrationFitCountsPerUnit(counts, units, numPoints);
+  if (fitted == LONG_MIN)
+  {
+    return false;
   }
-  if(sumXX == 0) return false;
-  long m = lround((double)sumXY/sumXX);
-  if (!calibrationInit(m)) return false;
-  
-  return true;
+  return calibrationInit(fitted);
 }
-long calibrationCountsToUnits(long counts){
-  if(!isInitialized) return LONG_MIN;
-  return lround((double)counts / countsPerUnit);
+
+long calibrationCountsToUnits(long counts)
+{
+  if (!isInitialized)
+  {
+    return LONG_MIN;
+  }
+  return calibrationUnitsFromCounts(counts, countsPerUnit);
 }
-long calibrationGetCountsPerUnit() {
-  if(!isInitialized) return LONG_MIN;
+
+long calibrationGetCountsPerUnit()
+{
+  if (!isInitialized)
+  {
+    return LONG_MIN;
+  }
   return countsPerUnit;
 }
