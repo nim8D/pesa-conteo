@@ -1,0 +1,12 @@
+name,raw_value,prev_raw,counts_per_unit,empty_tare,delta,qty_exact,qty,units,units_int,doubtful
+first_event_after_boot,371359,none,1318,371086,none,none,none,0.2071320182094082,0,false
+light_piece_is_doubtful,371359,370476,1318,371086,883,0.6699544764795144,1,0.2071320182094082,0,true
+piece_removed,370476,371359,1318,371086,-883,-0.6699544764795144,-1,-0.4628224582701062,0,true
+boundary_is_not_doubtful,1650,0,1320,0,1650,1.25,1,1.25,1,false
+exact_half_rounds_away,659,0,1318,none,659,0.5,1,none,none,true
+negative_half_rounds_away,0,659,1318,none,-659,-0.5,-1,none,none,true
+four_pieces_total,376330,371086,1318,371086,5244,3.9787556904400607,4,3.9787556904400607,4,false
+no_calibration,371359,370476,none,371086,883,none,none,none,none,false
+zero_calibration,371359,370476,0,371086,883,none,none,none,none,false
+negative_calibration,371359,370476,-1318,371086,883,none,none,none,none,false
+no_tare,371359,370476,1318,none,883,0.6699544764795144,1,none,none,true

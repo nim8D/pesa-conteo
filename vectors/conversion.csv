@@ -1,0 +1,15 @@
+name,counts,counts_per_unit,units,exact
+zero,0,1351,0,0.0
+one_piece,1351,1351,1,1.0
+four_pieces_old_calibration,5244,1318,4,3.9787556904400607
+four_pieces_clean_calibration,5244,1351,4,3.8815692079940787
+half_rounds_up,675,1350,1,0.5
+negative_half_rounds_down,-675,1350,-1,-0.5
+one_and_a_half,2025,1350,2,1.5
+minus_one_and_a_half,-2025,1350,-2,-1.5
+just_below_half,674,1350,0,0.49925925925925924
+start_offset,-610,1318,0,-0.4628224582701062
+light_piece,883,1318,1,0.6699544764795144
+full_scale_reading,8388607,1351,6209,6209.183567727609
+zero_calibration,100,0,none,none
+negative_calibration,100,-5,none,none

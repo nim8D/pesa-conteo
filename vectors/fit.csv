@@ -1,0 +1,10 @@
+name,units,counts,counts_per_unit
+clean_line,1 2 3 4,1351 2702 4053 5404,1351
+noisy_eight_points,1 2 3 4 5 6 7 8,1378 2683 4061 5373 6767 8100 9479 10794,1351
+single_point,1,1318,1318
+half_rounds_away,2,2701,1351
+negative_half_rounds_away,2,-2701,-1351
+backwards_wiring,1 2 3,-1350 -2700 -4050,-1350
+zero_slope,1 2,0 0,0
+no_points,,,none
+all_units_zero,0 0,5 7,none
