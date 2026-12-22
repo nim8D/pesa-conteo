@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "Counting math for weight-based inventory: least-squares calibration through the origin and counts-to-units conversion for load-cell scales.",
   "keywords": "load-cell, scale, calibration, least-squares, inventory, counting",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nim8D/pesa-conteo.git"
+  },
   "frameworks": "arduino",
   "platforms": "*",
   "build": {
