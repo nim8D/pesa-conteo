@@ -2,3 +2,6 @@
 .vscode/
 __pycache__/
 .venv/
+*.egg-info/
+build/
+/test_calibration

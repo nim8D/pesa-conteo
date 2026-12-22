@@ -1,0 +1,28 @@
+name: tests
+
+# Both implementations must pass the same vectors on every push and pull request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ./python pytest
+      - run: pytest python/tests
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: >-
+          g++ -std=c++17 -Wall -Wextra -Werror
+          -I cpp/include -I cpp/test/arduino_stub
+          cpp/src/calibration_math.cpp cpp/src/calibration.cpp
+          cpp/test/test_calibration.cpp -o test_calibration
+      - run: ./test_calibration vectors
